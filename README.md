@@ -13,19 +13,14 @@ A language model on its own may not know details about a specific institution. T
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    A[RVITM website] --> B[Web crawler]
-    B --> C[Text splitter]
-    C --> D[Gemini embeddings]
-    D --> E[(ChromaDB)]
-    Q[User question] --> R[Retriever]
-    E --> R
-    R --> P[Prompt + context]
-    Q --> P
-    P --> L[Gemini LLM]
-    L --> O[Answer]
-```
+INDEXING
+RVITM website -> Web crawler -> Text splitter -> Gemini embeddings -> ChromaDB
+
+ANSWERING
+User question -> Retriever (searches ChromaDB)
+                      |
+                      v
+              Prompt (question + context) -> Gemini LLM -> Answer
 
 ## Features
 
